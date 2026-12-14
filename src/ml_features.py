@@ -8,7 +8,7 @@ Lancement :
 """
 from pyspark.sql import functions as F
 
-from config import OUTPUT_DIR
+from config import OUTPUT_DIR, SUR_DATABRICKS
 from spark_session import get_spark
 
 CATEGORIES = ["HPr", "HP", "HR", "HIR", "CRO", "CPU", "HPsyP", "HPsyR"]
@@ -66,9 +66,9 @@ def main() -> None:
     features.select("province", *FEATURES_REDUITES).show(10, truncate=False)
     features.select(*FEATURES_COMPLETES).summary("mean", "min", "max").show(truncate=False)
 
-    spark.stop()
-
+    
+    if not SUR_DATABRICKS:
+         spark.stop()   # sur Databricks, la session est partagée : on ne l'arrête pas
 
 if __name__ == "__main__":
     main()
-    

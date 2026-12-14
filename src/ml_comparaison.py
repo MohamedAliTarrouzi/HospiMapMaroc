@@ -32,7 +32,7 @@ from pyspark.ml.functions import vector_to_array
 from pyspark.sql import functions as F
 from sklearn.metrics import adjusted_rand_score
 
-from config import OUTPUT_DIR
+from config import OUTPUT_DIR, SUR_DATABRICKS
 from ml_features import FEATURES_COMPLETES, FEATURES_REDUITES
 from spark_session import get_spark
 
@@ -359,7 +359,8 @@ def main() -> None:
     print(profils.to_string(index=False))
     print(f"\nGraphiques : {FIG_DIR}")
 
-    spark.stop()
+    if not SUR_DATABRICKS:
+        spark.stop()   # sur Databricks, la session est partagée : on ne l'arrête pas
 
 
 if __name__ == "__main__":

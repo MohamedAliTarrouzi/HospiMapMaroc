@@ -7,7 +7,7 @@ Tous les résultats sont écrits en Parquet dans data/output/.
 Lancement :
     python src/preprocessing_sql.py
 """
-from config import CSV_FILE, OUTPUT_DIR
+from config import CSV_FILE, OUTPUT_DIR, SUR_DATABRICKS
 from spark_session import SCHEMA, get_spark
 
 
@@ -155,7 +155,8 @@ def main() -> None:
         ORDER BY region
     """).show(truncate=False)
 
-    spark.stop()
+    if not SUR_DATABRICKS:
+        spark.stop()   # sur Databricks, la session est partagée : on ne l'arrête pas
 
 
 if __name__ == "__main__":
