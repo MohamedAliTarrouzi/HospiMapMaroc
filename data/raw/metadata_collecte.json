@@ -1,0 +1,14 @@
+{
+  "source": "https://data.gov.ma/data/fr/dataset/...",
+  "fichier_origine": "liste-des-hopitaux-2025.xlsx",
+  "feuille": "Hopitaux_2025",
+  "date_collecte": "2026-12-12T20:07:49",
+  "nb_lignes": 184,
+  "colonnes": [
+    "region",
+    "province",
+    "commune",
+    "etablissement",
+    "categorie"
+  ]
+}

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+hadoop/
+data/output/*
+data/stream/*
+!data/output/.gitkeep
+!data/stream/.gitkeep
+spark-warehouse/
+metastore_db/
+derby.log
