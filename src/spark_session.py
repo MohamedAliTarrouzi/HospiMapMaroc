@@ -33,14 +33,15 @@ def verifier_java() -> None:
 
 
 def get_spark(app_name: str) -> SparkSession:
-    if "DATABRICKS_RUNTIME_VERSION" in os.environ:
-        return SparkSession.builder.getOrCreate()   # Databricks fournit déjà Spark
-    spark = (
+     active = SparkSession.getActiveSession()
+     if active is not None:
+        return active
+     spark = (
         SparkSession.builder
         .appName(app_name)
         .master("local[*]")
         .config("spark.sql.shuffle.partitions", "4")  # petit volume de données
         .getOrCreate()
     )
-    spark.sparkContext.setLogLevel("ERROR")  # masque les avertissements bavards de Spark
-    return spark
+     spark.sparkContext.setLogLevel("ERROR")  # masque les avertissements bavards de Spark
+     return spark
