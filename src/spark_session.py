@@ -33,6 +33,8 @@ def verifier_java() -> None:
 
 
 def get_spark(app_name: str) -> SparkSession:
+    if "DATABRICKS_RUNTIME_VERSION" in os.environ:
+        return SparkSession.builder.getOrCreate()   # Databricks fournit déjà Spark
     spark = (
         SparkSession.builder
         .appName(app_name)

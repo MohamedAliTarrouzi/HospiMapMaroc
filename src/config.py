@@ -3,8 +3,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-DATA_DIR = ROOT / "data"
-RAW_DIR = DATA_DIR / "raw"          # fichiers d'origine
+SUR_DATABRICKS = "DATABRICKS_RUNTIME_VERSION" in os.environ
+
+if SUR_DATABRICKS:
+    DATA_DIR = Path("/Volumes/workspace/default/hospimap")   # volume Unity Catalog
+    RAW_DIR = DATA_DIR
+else:
+    DATA_DIR = ROOT / "data"
+    RAW_DIR = DATA_DIR / "raw"          # fichiers d'origine
+
 STREAM_DIR = DATA_DIR / "stream"    # fichiers déposés par le producteur de flux
 OUTPUT_DIR = DATA_DIR / "output"    # résultats Spark (Parquet)
 

@@ -67,14 +67,14 @@ def preparer_jeux(df):
         VectorAssembler(inputCols=FEATURES_COMPLETES, outputCol="brut"),
         StandardScaler(inputCol="brut", outputCol="features", withMean=False, withStd=True),
     ])
-    jeux["complet"] = pipe.fit(df).transform(df).cache()
+    jeux["complet"] = pipe.fit(df).transform(df)
 
     # Jeu réduit : 5 variables standardisées
     pipe = Pipeline(stages=[
         VectorAssembler(inputCols=FEATURES_REDUITES, outputCol="brut"),
         StandardScaler(inputCol="brut", outputCol="features", withMean=False, withStd=True),
     ])
-    jeux["reduit"] = pipe.fit(df).transform(df).cache()
+    jeux["reduit"] = pipe.fit(df).transform(df)
 
     # Jeu réduit + ACP à 3 composantes
     pipe = Pipeline(stages=[
@@ -85,7 +85,7 @@ def preparer_jeux(df):
     modele_pca = pipe.fit(df)
     variance = modele_pca.stages[-1].explainedVariance.toArray()
     print(f"ACP (jeu réduit) : variance expliquée par 3 composantes = {variance.sum():.1%}")
-    jeux["reduit_pca"] = modele_pca.transform(df).cache()
+    jeux["reduit_pca"] = modele_pca.transform(df)
 
     return jeux
 
