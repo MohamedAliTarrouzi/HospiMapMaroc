@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-SUR_DATABRICKS = "DATABRICKS_RUNTIME_VERSION" in os.environ
+SUR_DATABRICKS = Path("/databricks").exists() or "DATABRICKS_RUNTIME_VERSION" in os.environ
 
 if SUR_DATABRICKS:
     DATA_DIR = Path("/Volumes/workspace/default/hospimap")   # volume Unity Catalog
