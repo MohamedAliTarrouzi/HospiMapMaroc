@@ -112,14 +112,16 @@ if page == "Vue d'ensemble":
 elif page == "Flux temps réel":
     st.title("Ingestion en temps réel (Structured Streaming)")
     st.caption("Lance `python src/streaming.py` puis `python src/producteur_flux.py` "
-               "dans deux terminaux, puis clique sur « Actualiser ».")
-    st.button("🔄 Actualiser")
+               "dans deux terminaux. La page se met à jour automatiquement.")
 
-    progress = lire_sans_cache("stream_progress")
-    agg = lire_sans_cache("stream_agg")
-    if progress.empty:
-        st.info("Aucun micro-batch reçu pour l'instant.")
-    else:
+    @st.fragment(run_every="3s")   # relit les résultats Spark toutes les 3 secondes
+    def afficher_flux():
+        progress = lire_sans_cache("stream_progress")
+        agg = lire_sans_cache("stream_agg")
+        if progress.empty:
+            st.info("En attente du premier micro-batch… (streaming.py est-il lancé ?)")
+            return
+
         progress = progress.sort_values("batch_id")
         dernier = progress.iloc[-1]
         c1, c2, c3 = st.columns(3)
@@ -135,6 +137,8 @@ elif page == "Flux temps réel":
             tableau = agg.pivot_table(index="region", columns="categorie",
                                       values="nb_hopitaux", fill_value=0)
             st.dataframe(tableau, width="stretch")
+
+    afficher_flux()
 
 elif page == "Analyses Spark SQL":
     st.title("Analyses Spark SQL")
